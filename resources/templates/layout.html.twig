@@ -20,7 +20,7 @@
 <script type="module" src="{{ cdnUrl('ionicons', '5.5.2', 'dist/ionicons/ionicons.esm.js') }}"></script>
 <script nomodule src="{{ cdnUrl('ionicons', '5.5.2', 'dist/ionicons/ionicons.js') }}"></script>
 <script type="module" src="{{ cdnUrl('apie-stacktrace', apieConstant('APIE_STACKTRACE'), 'dist/apie-stacktrace/apie-stacktrace.esm.js') }}" crossorigin></script>
-<script type="module" src="{{ cdnUrl('apie-graphite-layout', '0.5.0', 'dist/apie-graphite-layout/apie-graphite-layout.esm.js') }}" crossorigin></script>
+<script type="module" src="{{ cdnUrl('apie-graphite-layout', '0.5.1', 'dist/apie-graphite-layout/apie-graphite-layout.esm.js') }}" crossorigin></script>
 <script>{{ assetContent('main.js') }}</script>
     </head>
 <body class="min-h-screen overflow-x-hidden bg-slate-100">
@@ -347,10 +347,15 @@
             const submenu = id ? document.querySelector('[data-menu="' + id + '"]') : null;
             const collapsed = leftSidebar.dataset.collapsed === 'true';
             const url = item.dataset.url;
-            console.log(id, idMain, submenu, submenuMain, collapsed, url, prevId);
 
                 clearMainSelection();
                 item.classList.add('bg-slate-800');
+                if (!submenu) {
+                    if (url) {
+                        location.href = url;
+                    }
+                    return;
+                }
                 if (submenuMain && !submenuMain.classList.contains('open')) {
                     closeSubmenus();
                     submenuMain.classList.add('open');

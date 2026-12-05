@@ -31,8 +31,8 @@
 <script src="/npm/@revolist/revogrid@3.7.0/dist/revo-grid/revo-grid.js"></script>
 <script type="module" src="/npm/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
 <script nomodule src="/npm/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-<script type="module" src="/npm/apie-stacktrace@0.1.6/dist/apie-stacktrace/apie-stacktrace.esm.js" crossorigin></script>
-<script type="module" src="/npm/apie-graphite-layout@0.5.0/dist/apie-graphite-layout/apie-graphite-layout.esm.js" crossorigin></script>
+<script type="module" src="/npm/apie-stacktrace@0.1.7/dist/apie-stacktrace/apie-stacktrace.esm.js" crossorigin></script>
+<script type="module" src="/npm/apie-graphite-layout@0.5.1/dist/apie-graphite-layout/apie-graphite-layout.esm.js" crossorigin></script>
 <script>function setInnerHtml(elm, html) {
     elm.innerHTML = html || '';
     Array.from(elm.querySelectorAll("script")).forEach( oldScript => {
@@ -480,10 +480,15 @@ const provideId = (function () {
             const submenu = id ? document.querySelector('[data-menu="' + id + '"]') : null;
             const collapsed = leftSidebar.dataset.collapsed === 'true';
             const url = item.dataset.url;
-            console.log(id, idMain, submenu, submenuMain, collapsed, url, prevId);
 
                 clearMainSelection();
                 item.classList.add('bg-slate-800');
+                if (!submenu) {
+                    if (url) {
+                        location.href = url;
+                    }
+                    return;
+                }
                 if (submenuMain && !submenuMain.classList.contains('open')) {
                     closeSubmenus();
                     submenuMain.classList.add('open');
