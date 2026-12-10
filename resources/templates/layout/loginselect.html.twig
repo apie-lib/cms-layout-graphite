@@ -2,7 +2,7 @@
 {% if property('loginOptions') %}
     <button id="loginButton"
             class="whitespace-nowrap rounded bg-slate-700 px-2.5 py-2 text-sm hover:bg-slate-600 sm:px-4">
-        Login ▼
+        {{ translate('apie.cms.common.login') }} ▼
     </button>
 
     <div id="loginMenu"
@@ -19,6 +19,6 @@
 {% if property('logoutUrl') %}
     <a href="{{ property('logoutUrl') }}"
        class="whitespace-nowrap rounded bg-slate-700 px-2.5 py-2 text-sm hover:bg-slate-600 sm:px-4">
-        Logout
+        {{ translate('apie.cms.common.logout') }}
     </a>
 {% endif %}
